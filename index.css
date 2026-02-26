@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.transition-theme {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, opacity 0.5s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 4px;
+}
+
+/* Custom scrollbar para estética premium */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(155, 155, 155, 0.3); border-radius: 20px; }
+
+/* Smoke Animation */
+.smoke-wisp {
+  position: absolute;
+  bottom: 100%;
+  width: 20px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+  filter: blur(8px);
+  opacity: 0;
+  border-radius: 50%;
+}
+
+.wisp-1 { animation: smokeFlow 5s infinite linear; }
+.wisp-2 { animation: smokeFlow 6s infinite linear 1.5s; }
+.wisp-3 { animation: smokeFlow 7s infinite linear 3s; }
+
+@keyframes smokeFlow {
+  0% {
+    transform: translateY(0) scale(0.5) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-80px) scale(1.5) translateX(15px);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-200px) scale(3) translateX(-10px);
+    opacity: 0;
+  }
+}
